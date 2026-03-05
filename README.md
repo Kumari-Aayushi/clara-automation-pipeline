@@ -1,26 +1,49 @@
-# Clara Answers Automation Pipeline
+Clara Answers Automation Pipeline
+Overview
 
-## Overview
+This project implements a zero-cost automation pipeline that converts demo call transcripts into structured Retell AI voice agent configurations and updates them after onboarding calls.
 
-This project implements a **zero-cost automation pipeline** that converts demo call transcripts into structured Retell AI voice agent configurations and updates them after onboarding calls.
-
-The goal is to simulate how **Clara Answers** transforms real customer conversations into operational AI call agents used by service trade companies such as HVAC providers, fire protection contractors, and maintenance companies.
+The goal is to simulate how Clara Answers transforms real customer conversations into operational AI call agents used by service trade companies such as HVAC providers, fire protection contractors, and maintenance companies.
 
 The system automatically:
 
 • Extracts structured business information from demo call transcripts
-• Generates a **preliminary Retell agent configuration (v1)**
+• Generates a preliminary Retell agent configuration (v1)
 • Processes onboarding transcripts to update the configuration
-• Generates an **updated agent configuration (v2)**
-• Creates a **changelog showing differences between versions**
+• Generates an updated agent configuration (v2)
+• Creates a changelog showing differences between versions
 
-The entire pipeline runs locally using **free tools only**, satisfying the zero-cost constraint of the assignment.
+The entire pipeline runs locally using free tools only, satisfying the zero-cost constraint of the assignment.
 
----
+Demo Video
 
-# System Architecture
+Loom Demo Video:
 
-```
+https://www.loom.com/share/5d3d9de43294463fa20c7b070a55f6a6
+
+This video demonstrates:
+
+• Running the demo call pipeline
+• Generating the v1 agent configuration
+• Processing onboarding updates
+• Generating the v2 agent configuration
+• Showing the changes between v1 and v2
+
+GitHub Repository
+
+Project Repository:
+
+https://github.com/Kumari-Aayushi/clara-automation-pipeline
+
+The repository contains:
+
+• All pipeline scripts
+• Sample dataset structure
+• Generated outputs
+• Workflow description
+• Complete documentation
+
+System Architecture
                 +----------------------+
                 |   Demo Call Files    |
                 |  data/demo_calls     |
@@ -79,13 +102,7 @@ Final Outputs
 v1 → Demo configuration  
 v2 → Updated configuration  
 changes.md → Difference log
-```
-
----
-
-# Project Structure
-
-```
+Project Structure
 clara-automation
 │
 ├── data
@@ -118,71 +135,62 @@ clara-automation
 ├── read_transcript.py
 ├── update_pipeline.py
 └── README.md
-```
-
----
-
-# Pipeline Description
-
-## Pipeline A — Demo Call → Preliminary Agent
+Pipeline Description
+Pipeline A — Demo Call → Preliminary Agent
 
 Input
 Demo call transcript
 
 Process
 
-1. Transcript ingestion
-2. Information extraction
-3. Structured account memo generation
-4. Retell agent draft generation
+Transcript ingestion
+
+Information extraction
+
+Structured account memo generation
+
+Retell agent draft generation
 
 Output
 
-• `account_memo.json`
-• `agent_spec.json`
+• account_memo.json
+• agent_spec.json
 
 Stored in:
 
-```
 outputs/accounts/<account_id>/v1
-```
-
----
-
-## Pipeline B — Onboarding → Agent Update
+Pipeline B — Onboarding → Agent Update
 
 Input
 Onboarding call transcript
 
 Process
 
-1. Load previous account configuration
-2. Extract updated operational information
-3. Update account memo
-4. Generate updated Retell agent configuration
-5. Create change log
+Load previous account configuration
+
+Extract updated operational information
+
+Update account memo
+
+Generate updated Retell agent configuration
+
+Create change log
 
 Output
 
-• `account_memo.json` (v2)
-• `agent_spec.json` (v2)
-• `changes.md`
+• account_memo.json (v2)
+• agent_spec.json (v2)
+• changes.md
 
 Stored in:
 
-```
 outputs/accounts/<account_id>/v2
-```
-
----
-
-# Account Memo Schema
+Account Memo Schema
 
 Each account memo contains structured operational data extracted from transcripts.
 
 Example fields:
 
-```
 account_id
 company_name
 business_hours
@@ -197,23 +205,17 @@ after_hours_flow_summary
 office_hours_flow_summary
 questions_or_unknowns
 notes
-```
 
 If information is missing, it is placed in:
 
-```
 questions_or_unknowns
-```
 
 to avoid hallucination.
 
----
-
-# Retell Agent Draft Specification
+Retell Agent Draft Specification
 
 The generated agent configuration includes:
 
-```
 agent_name
 voice_style
 version
@@ -221,129 +223,100 @@ system_prompt
 key_variables
 call_transfer_protocol
 fallback_protocol
-```
 
 The prompt contains both:
 
-• **Business hours call flow**
-• **After-hours emergency handling**
+• Business hours call flow
+• After-hours emergency handling
 
----
+Prompt Logic
+Business Hours Flow
 
-# Prompt Logic
+Greet caller
 
-## Business Hours Flow
+Ask purpose of the call
 
-1. Greet caller
-2. Ask purpose of the call
-3. Collect caller name and phone number
-4. Route or transfer call
-5. If transfer fails, collect details
-6. Confirm next steps
-7. Ask if anything else is needed
-8. Close call politely
+Collect caller name and phone number
 
----
+Route or transfer call
 
-## After Hours Flow
+If transfer fails, collect details
 
-1. Greet caller
+Confirm next steps
 
-2. Ask reason for call
+Ask if anything else is needed
 
-3. Confirm if it is an emergency
+Close call politely
 
-4. If emergency:
+After Hours Flow
 
-   * collect name
-   * collect phone number
-   * collect address
-   * attempt transfer
+Greet caller
 
-5. If transfer fails, apologize and promise follow-up
+Ask reason for call
 
-6. If non-emergency, collect details for next business day
+Confirm if it is an emergency
 
-7. Ask if anything else is needed
+If emergency:
 
-8. Close call politely
+collect name
 
----
+collect phone number
 
-# How to Run the Pipeline
+collect address
 
-### Step 1 — Add Demo Call Transcripts
+attempt transfer
+
+If transfer fails, apologize and promise follow-up
+
+If non-emergency, collect details for next business day
+
+Ask if anything else is needed
+
+Close call politely
+
+How to Run the Pipeline
+Step 1 — Add Demo Call Transcripts
 
 Place demo transcripts in:
 
-```
 data/demo_calls
-```
 
 Example:
 
-```
 demo1.txt
 demo2.txt
 demo3.txt
-```
-
----
-
-### Step 2 — Generate Preliminary Agents
+Step 2 — Generate Preliminary Agents
 
 Run:
 
-```
 python scripts/read_transcript.py
-```
 
 This generates:
 
-```
 account_memo.json
 agent_spec.json
-```
 
 in:
 
-```
 outputs/accounts/<account_id>/v1
-```
-
----
-
-### Step 3 — Add Onboarding Transcripts
+Step 3 — Add Onboarding Transcripts
 
 Place onboarding transcripts in:
 
-```
 data/onboarding_calls
-```
-
----
-
-### Step 4 — Update Agent Configuration
+Step 4 — Update Agent Configuration
 
 Run:
 
-```
 python update_pipeline.py
-```
 
 This generates:
 
-```
 v2/account_memo.json
 v2/agent_spec.json
 changes.md
-```
-
----
-
-# Output Example
-
-```
+Output Example
 outputs/accounts/account_1
 
 v1/
@@ -355,13 +328,9 @@ v2/
   agent_spec.json
 
 changes.md
-```
+Zero-Cost Constraint
 
----
-
-# Zero-Cost Constraint
-
-This project satisfies the assignment's **zero-cost requirement** by using:
+This project satisfies the assignment's zero-cost requirement by using:
 
 • Python
 • Rule-based extraction
@@ -370,9 +339,7 @@ This project satisfies the assignment's **zero-cost requirement** by using:
 
 No external paid services or credits are used.
 
----
-
-# Limitations
+Limitations
 
 The current extraction approach uses rule-based pattern matching and may not capture all variations in natural language.
 
@@ -382,9 +349,7 @@ In production environments, this would typically be replaced by:
 • Advanced NLP extraction pipelines
 • Speech-to-text transcription for audio inputs.
 
----
-
-# Future Improvements
+Future Improvements
 
 • Integrate open-source speech-to-text (Whisper) for audio recordings
 • Connect directly to Retell API for automated agent deployment
@@ -392,9 +357,7 @@ In production environments, this would typically be replaced by:
 • Improve extraction accuracy with NLP models
 • Implement automated diff viewer for configuration changes
 
----
-
-# Author
+Author
 
 Aayushi Kumari
 B.Tech Computer Science and Engineering
