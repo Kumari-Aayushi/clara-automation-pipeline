@@ -1,195 +1,220 @@
-Clara Answers Automation Pipeline
-Overview
+# Clara Answers Automation Pipeline
 
-This project implements a zero-cost automation pipeline that converts demo call transcripts into structured Retell AI voice agent configurations and updates them after onboarding calls.
+## Overview
 
-The goal is to simulate how Clara Answers transforms real customer conversations into operational AI call agents used by service trade companies such as HVAC providers, fire protection contractors, and maintenance companies.
+This project implements a **zero-cost automation pipeline** that converts demo call transcripts into structured Retell AI voice agent configurations and updates them after onboarding calls.
+
+The goal is to simulate how **Clara Answers** transforms real customer conversations into operational AI call agents used by service trade companies such as HVAC providers, fire protection contractors, and maintenance companies.
 
 The system automatically:
 
-• Extracts structured business information from demo call transcripts
-• Generates a preliminary Retell agent configuration (v1)
-• Processes onboarding transcripts to update the configuration
-• Generates an updated agent configuration (v2)
-• Creates a changelog showing differences between versions
+- Extracts structured business information from demo call transcripts  
+- Generates a **preliminary Retell agent configuration (v1)**  
+- Processes onboarding transcripts to update the configuration  
+- Generates an **updated agent configuration (v2)**  
+- Creates a **changelog showing differences between versions**
 
-The entire pipeline runs locally using free tools only, satisfying the zero-cost constraint of the assignment.
+The entire pipeline runs locally using **free tools only**, satisfying the zero-cost constraint of the assignment.
 
-Demo Video
+---
 
-Loom Demo Video:
+# Demo Video
+
+**Loom Demo Video**
 
 https://www.loom.com/share/5d3d9de43294463fa20c7b070a55f6a6
 
 This video demonstrates:
 
-• Running the demo call pipeline
-• Generating the v1 agent configuration
-• Processing onboarding updates
-• Generating the v2 agent configuration
-• Showing the changes between v1 and v2
+- Running the demo call pipeline  
+- Generating the **v1 agent configuration**  
+- Processing onboarding updates  
+- Generating the **v2 agent configuration**  
+- Showing the **changes between v1 and v2**
 
-GitHub Repository
+---
 
-Project Repository:
+# GitHub Repository
+
+**Project Repository**
 
 https://github.com/Kumari-Aayushi/clara-automation-pipeline
 
 The repository contains:
 
-• All pipeline scripts
-• Sample dataset structure
-• Generated outputs
-• Workflow description
-• Complete documentation
+- All pipeline scripts  
+- Sample dataset structure  
+- Generated outputs  
+- Workflow description  
+- Complete documentation  
 
-System Architecture
-                +----------------------+
-                |   Demo Call Files    |
-                |  data/demo_calls     |
-                +----------+-----------+
-                           |
-                           v
-                +----------------------+
-                |  read_transcript.py  |
-                | Extract Information  |
-                +----------+-----------+
-                           |
-                           v
-                +----------------------+
-                |   Account Memo JSON  |
-                |  account_memo.json   |
-                +----------+-----------+
-                           |
-                           v
-                +----------------------+
-                |  generate_agent.py   |
-                |  Agent Draft (v1)    |
-                +----------+-----------+
-                           |
-                           v
-            +--------------------------------+
-            | outputs/accounts/account_x/v1  |
-            | account_memo.json              |
-            | agent_spec.json                |
-            +--------------------------------+
+---
+
+# System Architecture
+
+            +----------------------+
+            |   Demo Call Files    |
+            |  data/demo_calls     |
+            +----------+-----------+
+                       |
+                       v
+            +----------------------+
+            |  read_transcript.py  |
+            | Extract Information  |
+            +----------+-----------+
+                       |
+                       v
+            +----------------------+
+            |   Account Memo JSON  |
+            |  account_memo.json   |
+            +----------+-----------+
+                       |
+                       v
+            +----------------------+
+            |  generate_agent.py   |
+            |  Agent Draft (v1)    |
+            +----------+-----------+
+                       |
+                       v
+        +--------------------------------+
+        | outputs/accounts/account_x/v1  |
+        | account_memo.json              |
+        | agent_spec.json                |
+        +--------------------------------+
 
 After onboarding
 
-                +------------------------+
-                | onboarding transcripts |
-                | data/onboarding_calls  |
-                +-----------+------------+
-                            |
-                            v
-                +-----------------------+
-                | update_pipeline.py    |
-                | update_agent.py       |
-                +-----------+-----------+
-                            |
-                            v
-            +--------------------------------+
-            | outputs/accounts/account_x/v2  |
-            | updated agent configuration    |
-            +---------------+----------------+
-                            |
-                            v
-                +-----------------------+
-                | create_changelog.py   |
-                +-----------------------+
+            +------------------------+
+            | onboarding transcripts |
+            | data/onboarding_calls  |
+            +-----------+------------+
+                        |
+                        v
+            +-----------------------+
+            | update_pipeline.py    |
+            | update_agent.py       |
+            +-----------+-----------+
+                        |
+                        v
+        +--------------------------------+
+        | outputs/accounts/account_x/v2  |
+        | updated agent configuration    |
+        +---------------+----------------+
+                        |
+                        v
+            +-----------------------+
+            | create_changelog.py   |
+            +-----------------------+
 
 Final Outputs
-v1 → Demo configuration  
-v2 → Updated configuration  
+v1 → Demo configuration
+v2 → Updated configuration
 changes.md → Difference log
-Project Structure
+
+
+---
+
+# Project Structure
+
+
 clara-automation
 │
 ├── data
-│   ├── demo_calls
-│   └── onboarding_calls
+│ ├── demo_calls
+│ └── onboarding_calls
 │
 ├── outputs
-│   └── accounts
-│       └── account_1
-│           ├── v1
-│           │   ├── account_memo.json
-│           │   └── agent_spec.json
-│           │
-│           ├── v2
-│           │   ├── account_memo.json
-│           │   └── agent_spec.json
-│           │
-│           └── changes.md
+│ └── accounts
+│ └── account_1
+│ ├── v1
+│ │ ├── account_memo.json
+│ │ └── agent_spec.json
+│ │
+│ ├── v2
+│ │ ├── account_memo.json
+│ │ └── agent_spec.json
+│ │
+│ └── changes.md
 │
 ├── scripts
-│   ├── extract_info.py
-│   ├── generate_agent.py
-│   ├── save_json.py
-│   ├── update_agent.py
-│   └── create_changelog.py
+│ ├── extract_info.py
+│ ├── generate_agent.py
+│ ├── save_json.py
+│ ├── update_agent.py
+│ └── create_changelog.py
 │
 ├── workflows
-│   └── workflow_description.md
+│ └── workflow_description.md
 │
 ├── read_transcript.py
 ├── update_pipeline.py
 └── README.md
-Pipeline Description
-Pipeline A — Demo Call → Preliminary Agent
 
-Input
+
+---
+
+# Pipeline Description
+
+## Pipeline A — Demo Call → Preliminary Agent
+
+**Input**
+
 Demo call transcript
 
-Process
+**Process**
 
-Transcript ingestion
+1. Transcript ingestion  
+2. Information extraction  
+3. Structured account memo generation  
+4. Retell agent draft generation  
 
-Information extraction
+**Output**
 
-Structured account memo generation
-
-Retell agent draft generation
-
-Output
-
-• account_memo.json
-• agent_spec.json
+- `account_memo.json`
+- `agent_spec.json`
 
 Stored in:
+
 
 outputs/accounts/<account_id>/v1
-Pipeline B — Onboarding → Agent Update
 
-Input
+
+---
+
+## Pipeline B — Onboarding → Agent Update
+
+**Input**
+
 Onboarding call transcript
 
-Process
+**Process**
 
-Load previous account configuration
+1. Load previous account configuration  
+2. Extract updated operational information  
+3. Update account memo  
+4. Generate updated Retell agent configuration  
+5. Create change log  
 
-Extract updated operational information
+**Output**
 
-Update account memo
-
-Generate updated Retell agent configuration
-
-Create change log
-
-Output
-
-• account_memo.json (v2)
-• agent_spec.json (v2)
-• changes.md
+- `account_memo.json` (v2)
+- `agent_spec.json` (v2)
+- `changes.md`
 
 Stored in:
 
+
 outputs/accounts/<account_id>/v2
-Account Memo Schema
+
+
+---
+
+# Account Memo Schema
 
 Each account memo contains structured operational data extracted from transcripts.
 
 Example fields:
+
 
 account_id
 company_name
@@ -206,15 +231,21 @@ office_hours_flow_summary
 questions_or_unknowns
 notes
 
+
 If information is missing, it is placed in:
+
 
 questions_or_unknowns
 
+
 to avoid hallucination.
 
-Retell Agent Draft Specification
+---
+
+# Retell Agent Draft Specification
 
 The generated agent configuration includes:
+
 
 agent_name
 voice_style
@@ -224,141 +255,183 @@ key_variables
 call_transfer_protocol
 fallback_protocol
 
+
 The prompt contains both:
 
-• Business hours call flow
-• After-hours emergency handling
+- **Business hours call flow**
+- **After-hours emergency handling**
 
-Prompt Logic
-Business Hours Flow
+---
 
-Greet caller
+# Prompt Logic
 
-Ask purpose of the call
+## Business Hours Flow
 
-Collect caller name and phone number
+1. Greet caller  
+2. Ask purpose of the call  
+3. Collect caller name and phone number  
+4. Route or transfer call  
+5. If transfer fails, collect details  
+6. Confirm next steps  
+7. Ask if anything else is needed  
+8. Close call politely  
 
-Route or transfer call
+---
 
-If transfer fails, collect details
+## After Hours Flow
 
-Confirm next steps
-
-Ask if anything else is needed
-
-Close call politely
-
-After Hours Flow
-
-Greet caller
-
-Ask reason for call
-
-Confirm if it is an emergency
+1. Greet caller  
+2. Ask reason for call  
+3. Confirm if it is an emergency  
 
 If emergency:
 
-collect name
+- collect name  
+- collect phone number  
+- collect address  
+- attempt transfer  
 
-collect phone number
+If transfer fails:
 
-collect address
+- apologize and promise follow-up  
 
-attempt transfer
+If non-emergency:
 
-If transfer fails, apologize and promise follow-up
+- collect details for next business day  
 
-If non-emergency, collect details for next business day
+Then:
 
-Ask if anything else is needed
+- Ask if anything else is needed  
+- Close call politely  
 
-Close call politely
+---
 
-How to Run the Pipeline
-Step 1 — Add Demo Call Transcripts
+# How to Run the Pipeline
+
+## Step 1 — Add Demo Call Transcripts
 
 Place demo transcripts in:
 
+
 data/demo_calls
 
+
 Example:
+
 
 demo1.txt
 demo2.txt
 demo3.txt
-Step 2 — Generate Preliminary Agents
+
+
+---
+
+## Step 2 — Generate Preliminary Agents
 
 Run:
 
+
 python scripts/read_transcript.py
 
+
 This generates:
+
 
 account_memo.json
 agent_spec.json
 
+
 in:
 
+
 outputs/accounts/<account_id>/v1
-Step 3 — Add Onboarding Transcripts
+
+
+---
+
+## Step 3 — Add Onboarding Transcripts
 
 Place onboarding transcripts in:
 
+
 data/onboarding_calls
-Step 4 — Update Agent Configuration
+
+
+---
+
+## Step 4 — Update Agent Configuration
 
 Run:
 
+
 python update_pipeline.py
 
+
 This generates:
+
 
 v2/account_memo.json
 v2/agent_spec.json
 changes.md
-Output Example
+
+
+---
+
+# Output Example
+
+
 outputs/accounts/account_1
 
 v1/
-  account_memo.json
-  agent_spec.json
+account_memo.json
+agent_spec.json
 
 v2/
-  account_memo.json
-  agent_spec.json
+account_memo.json
+agent_spec.json
 
 changes.md
-Zero-Cost Constraint
 
-This project satisfies the assignment's zero-cost requirement by using:
 
-• Python
-• Rule-based extraction
-• Local file storage
-• No paid APIs
+---
+
+# Zero-Cost Constraint
+
+This project satisfies the assignment's **zero-cost requirement** by using:
+
+- Python
+- Rule-based extraction
+- Local file storage
+- No paid APIs
 
 No external paid services or credits are used.
 
-Limitations
+---
+
+# Limitations
 
 The current extraction approach uses rule-based pattern matching and may not capture all variations in natural language.
 
 In production environments, this would typically be replaced by:
 
-• Local open-source LLMs
-• Advanced NLP extraction pipelines
-• Speech-to-text transcription for audio inputs.
+- Local open-source LLMs  
+- Advanced NLP extraction pipelines  
+- Speech-to-text transcription for audio inputs  
 
-Future Improvements
+---
 
-• Integrate open-source speech-to-text (Whisper) for audio recordings
-• Connect directly to Retell API for automated agent deployment
-• Add UI dashboard to visualize account configurations
-• Improve extraction accuracy with NLP models
-• Implement automated diff viewer for configuration changes
+# Future Improvements
 
-Author
+- Integrate open-source speech-to-text (Whisper) for audio recordings  
+- Connect directly to Retell API for automated agent deployment  
+- Add UI dashboard to visualize account configurations  
+- Improve extraction accuracy with NLP models  
+- Implement automated diff viewer for configuration changes  
 
-Aayushi Kumari
-B.Tech Computer Science and Engineering
+---
+
+# Author
+
+**Aayushi Kumari**  
+B.Tech Computer Science and Engineering  
 Birla Institute of Technology Mesra
