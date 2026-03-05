@@ -1,0 +1,19 @@
+{
+    "account_id": "account_1",
+    "company_name": "Hello, this is ABC Fire Protection",
+    "business_hours": "9 AM to 5 PM",
+    "office_address": "",
+    "services_supported": [
+        "Sprinkler Repair",
+        "HVAC Maintenance"
+    ],
+    "emergency_definition": [],
+    "emergency_routing_rules": "",
+    "non_emergency_routing_rules": "",
+    "call_transfer_rules": "",
+    "integration_constraints": "",
+    "after_hours_flow_summary": "",
+    "office_hours_flow_summary": "",
+    "questions_or_unknowns": [],
+    "notes": ""
+}
